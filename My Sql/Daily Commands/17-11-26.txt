@@ -1,0 +1,81 @@
+
+17-11-2026
+create database jun_jul_python2026;
+
+show databases;
+
+create table employee;
+
+use jun_jul_python2026;
+
+
+create table employee
+(id int, name varchar(50), 
+salary decimal(7,2), age int,
+gender char(3));
+
+show tables;
+
+alter table employee
+add column demo2 varchar(25) first;
+
+
+
+alter table employee 
+drop column demo;
+
+alter table employee 
+add primary key(id);
+
+
+alter table employee
+modify column email varchar(25) unique;
+
+alter table employee
+modify column name varchar(50) not null;
+
+alter table employee
+modify column salary decimal(7,2) default 20000;
+
+
+alter table employee
+modify column age int check (age>18);
+
+
+show create table employee;
+SHOW CREATE TABLE employee;
+
+
+create table department 
+(dept_id int primary key,
+dept_name varchar(20) not null,
+dept_loc varchar(20) not null);
+
+
+alter table employee
+add column dept_id int;
+
+
+alter table employee
+add foreign key(dept_id)
+references department (dept_id);
+
+
+alter table employee
+drop constraint check;
+
+
+drop table employee;
+
+drop database dbName;
+
+
+
+
+
+
+
+
+
+
+

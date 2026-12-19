@@ -1,0 +1,41 @@
+alter table employee
+modify column age char(2);
+
+
+insert into tableName
+values(value1, value2....);
+
+insert into department 
+values(1,"IT","Pune");
+
+
+
+
+
+insert into employee
+(name, age, gender, email, dept_id)
+values("Sumit",23,"M",
+"sumit@abc.com", 3);
+
+
+
+insert into department 
+values(2,"HR","Mumbai"),(3,"Admin","Nagpur");
+
+
+insert into employee 
+values
+(3,"Khushi",32000,22,"F","khushi@pqr.com",2),
+(4,"Radha",30000,23,"F","radha@pqr.com",3);
+
+
+alter table employee
+modify column id int auto_increment;
+
+
+update employee
+set salary=salary+5000 where age>22;
+
+
+delete from employee
+where id=5;
