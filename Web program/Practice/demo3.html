@@ -1,0 +1,95 @@
+#### student registration portal
+
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Registration</title>
+
+    <style>
+        body {
+            background-color: lightblue;
+            font-family: Arial;
+        }
+
+        h1 {
+            text-align: center;
+            color: darkblue;
+        }
+
+        .box {
+            background-color: white;
+            width: 400px;
+            padding: 20px;
+            margin: auto;
+            border-radius: 10px;
+        }
+
+        input, select, textarea {
+            width: 95%;
+            padding: 10px;
+            margin: 8px 0;
+        }
+
+        button {
+            background-color: blue;
+            color: white;
+            padding: 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Student Registration Portal</h1>
+
+    <div class="box">
+
+        <h2>Registration Form</h2>
+
+        <form>
+
+            Full Name:
+            <input type="text"
+                   placeholder="Enter your name">
+
+            Email:
+            <input type="email"
+                   placeholder="Enter email">
+
+            Mobile Number:
+            <input type="text"
+                   placeholder="Enter mobile number">
+
+            Date of Birth:
+            <input type="date">
+
+            Gender:
+            <select>
+                <option>Select Gender</option>
+                <option>Male</option>
+                <option>Female</option>
+                <option>Other</option>
+            </select>
+
+            Course:
+            <select>
+                <option>Select Course</option>
+                <option>Data Science</option>
+                <option>Computer Science</option>
+                <option>Information Technology</option>
+            </select>
+
+            Address:
+            <textarea placeholder="Enter address"></textarea>
+
+            <button type="submit">
+                Register Student
+            </button>
+
+        </form>
+
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,127 @@
+#### car rental portal 
+
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>EasyCar Rental Portal</title>
+
+    <style>
+
+        body {
+            background-image: url("https://images.unsplash.com/photo-1492144534655-ae79c964c9d7");
+
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+
+            font-family: Arial;
+            margin: 0;
+        }
+
+        h1 {
+            text-align: center;
+            color: white;
+            background-color: rgba(0, 0, 0, 0.6);
+            padding: 20px;
+        }
+
+        .box {
+            background-color: rgba(255, 255, 255, 0.80);
+            padding: 20px;
+            margin: 25px auto;
+            border-radius: 10px;
+            width: 60%;
+        }
+
+        h2 {
+            color: darkblue;
+        }
+
+        input, select {
+            padding: 10px;
+            margin: 10px 0;
+            width: 95%;
+            border: 1px solid gray;
+            border-radius: 5px;
+        }
+
+        button {
+            background-color: darkblue;
+            color: white;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: blue;
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <h1>🚗 EasyCar Rental Portal</h1>
+
+    <div class="box">
+
+        <h2>Available Cars</h2>
+
+        <p>🚗 Swift Dzire - Rs. 1500/day</p>
+        <p>🚙 Hyundai Creta - Rs. 2500/day</p>
+        <p>🚘 Toyota Innova - Rs. 3000/day</p>
+        <p>🏎️ BMW - Rs. 5000/day</p>
+        <p>🚕 Tata Nexon - Rs. 2000/day</p>
+
+    </div>
+
+    <div class="box">
+
+        <h2>Car Booking Form</h2>
+
+        <form>
+
+            Customer Name:
+            <input type="text"
+                   placeholder="Enter your name"
+                   required>
+
+            Select Car:
+
+            <select required>
+                <option value="">Select Your Car</option>
+                <option>Swift Dzire</option>
+                <option>Hyundai Creta</option>
+                <option>Toyota Innova</option>
+                <option>BMW</option>
+                <option>Tata Nexon</option>
+            </select>
+
+            Pickup Date:
+            <input type="date" required>
+
+            Return Date:
+            <input type="date" required>
+
+            Mobile Number:
+            <input type="tel"
+                   placeholder="Enter mobile number"
+                   required>
+
+            <br><br>
+
+            <button type="submit">
+                Book Your Car
+            </button>
+
+        </form>
+
+    </div>
+
+</body>
+</html>
+
