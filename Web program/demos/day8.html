@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        /* Universal selector to remove default margin and padding */
+        /* (*) selects all elements */
+        /* When you want to apply same css to all differrent HTML elements */
+        * {
+            color: red;
+        }
+        /* Goruping selectors */
+        /* apply given CSS to all selected HTML elements */
+        h1, h2, h3, h4 {
+           background-color: rgb(174, 255, 0);
+        }
+        /* Descendant selector */
+        /* it selects all the H1 elements inside our div,
+        even if we have other elements in that div */
+        div h1 {
+            color: greenyellow;
+        }
+        /* Child selector */
+    </style>
+</head>
+<body>
+    <div>
+        <h1>This is a H1 heading</h1>
+        <h2>This is a H2 heading</h2>
+    </div>
+
+    <div>
+        <h3>This is a H3 heading</h3>
+        <h4>This is a H4 heading</h4>
+    </div>
+
+</body>
+</html>
