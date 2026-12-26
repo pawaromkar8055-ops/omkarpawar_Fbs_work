@@ -1,0 +1,35 @@
+
+
+trigger have version 6
+
+trigger syntax:
+
+create trigger triggerName
+before |after insert |update | delete
+on tableName
+for each row
+begin
+	--required operation
+
+end
+
+
+delimiter #  
+     
+create trigger sal_backup
+before update
+on employee
+for each row
+begin
+	if old.salary <> new.salary then
+		insert into salary_log
+		values(old.id,old.salary),
+		new.salary, curdate());
+	end if;
+end#
+
+*** like oprater
+
+select * from employee  
+where name like "%n";
+

@@ -1,0 +1,26 @@
+plsql start form now
+
+create procedure city_emp(c varchar(25))
+begin 
+      select e.name, e.salary, e.joining_date
+      d.dept_name from employee as e inner
+      join department as d
+      on e.dept_id=d.dept_id
+      where e.city=c;
+end#
+
+delimeter #
+
+call city_emp('mumbai');
+
+create procedure cal_bonus(in var1 int, out var2 decimal(10,12))
+begin 
+      declare temp_sal decimal(10,2) default 0;
+      declare temp_bonus decimal(10,2) default 0;
+     
+      select salary into temp_sal from employee where
+
+      set temp_bonus= temp_sal * 0.2;
+      
+      set var2= temp_bonus;
+end
