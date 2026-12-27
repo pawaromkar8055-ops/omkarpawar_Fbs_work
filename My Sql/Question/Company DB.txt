@@ -1,0 +1,895 @@
+Q. MySQL Practical Course – Learn All Commands Using One Database
+
+
+**This will help you prepare for:
+- Data Analyst interviews.
+- SQL practical exams.
+- Data Science projects.
+- Real-world database management.
+- MySQL coding practice.
+
+1)
+CREATE DATABASE CompanyDB;
+
+USE CompanyDB;
+
+SHOW DATABASES;
+
+SELECT DATABASE();
+
+2)
+CREATE TABLE Departments (
+    dept_id INT PRIMARY KEY AUTO_INCREMENT,
+    dept_name VARCHAR(50) NOT NULL,
+    location VARCHAR(50)
+);
+
+3)
+CREATE TABLE Employees (
+    emp_id INT PRIMARY KEY AUTO_INCREMENT,
+    emp_name VARCHAR(100) NOT NULL,
+    age INT,
+    gender VARCHAR(10),
+    salary DECIMAL(10,2),
+    city VARCHAR(50),
+    dept_id INT,
+    joining_date DATE,
+    FOREIGN KEY (dept_id)
+    REFERENCES Departments(dept_id)
+);
+
+4)
+CREATE TABLE Customers (
+    customer_id INT PRIMARY KEY AUTO_INCREMENT,
+    customer_name VARCHAR(100),
+    email VARCHAR(100),
+    city VARCHAR(50)
+);
+
+5)
+CREATE TABLE Products (
+    product_id INT PRIMARY KEY AUTO_INCREMENT,
+    product_name VARCHAR(100),
+    category VARCHAR(50),
+    price DECIMAL(10,2),
+    stock INT
+);
+
+6)
+CREATE TABLE Orders (
+    order_id INT PRIMARY KEY AUTO_INCREMENT,
+    customer_id INT,
+    order_date DATE,
+    total_amount DECIMAL(10,2),
+    FOREIGN KEY (customer_id)
+    REFERENCES Customers(customer_id)
+);
+
+7)
+CREATE TABLE Payments (
+    payment_id INT PRIMARY KEY AUTO_INCREMENT,
+    order_id INT,
+    payment_method VARCHAR(30),
+    payment_status VARCHAR(30),
+    payment_date DATE,
+    FOREIGN KEY (order_id)
+    REFERENCES Orders(order_id)
+);
+
+**Insert sample data into all tables
+Now add records to your database.
+
+8)
+INSERT INTO Departments
+(dept_name, location)
+VALUES
+('HR', 'Pune'),
+('IT', 'Mumbai'),
+('Sales', 'Kolhapur'),
+('Finance', 'Sangli'),
+('Marketing', 'Pune');
+
+9)
+INSERT INTO Employees
+(emp_name, age, gender, salary, city, dept_id, joining_date)
+VALUES
+('Rahul', 25, 'Male', 35000, 'Pune', 1, '2023-01-15'),
+('Priya', 27, 'Female', 55000, 'Mumbai', 2, '2022-05-20'),
+('Amit', 24, 'Male', 30000, 'Kolhapur', 3, '2024-02-10'),
+('Sneha', 28, 'Female', 65000, 'Pune', 2, '2021-08-12'),
+('Rohit', 30, 'Male', 45000, 'Sangli', 4, '2020-03-05'),
+('Pooja', 26, 'Female', 40000, 'Pune', 5, '2023-07-18'),
+('Akash', 29, 'Male', 75000, 'Mumbai', 2, '2019-06-25'),
+('Neha', 23, 'Female', 28000, 'Kolhapur', 3, '2025-01-10');
+
+10)
+INSERT INTO Customers
+(customer_name, email, city)
+VALUES
+('Kiran', 'kiran@gmail.com', 'Pune'),
+('Sagar', 'sagar@gmail.com', 'Mumbai'),
+('Anjali', 'anjali@gmail.com', 'Sangli'),
+('Vikas', 'vikas@gmail.com', 'Kolhapur'),
+('Snehal', 'snehal@gmail.com', 'Pune');
+
+11)
+INSERT INTO Products
+(product_name, category, price, stock)
+VALUES
+('Laptop', 'Electronics', 55000, 10),
+('Mouse', 'Accessories', 500, 50),
+('Keyboard', 'Accessories', 1200, 30),
+('Mobile', 'Electronics', 25000, 15),
+('Monitor', 'Electronics', 12000, 20),
+('Chair', 'Furniture', 5000, 12);
+
+13)
+INSERT INTO Orders
+(customer_id, order_date, total_amount)
+VALUES
+(1, '2026-01-05', 55000),
+(2, '2026-01-10', 25000),
+(3, '2026-02-15', 12000),
+(1, '2026-02-20', 5000),
+(4, '2026-03-10', 30000),
+(5, '2026-03-15', 1500);
+
+14)
+INSERT INTO Payments
+(order_id, payment_method, payment_status, payment_date)
+VALUES
+(1, 'UPI', 'Completed', '2026-01-05'),
+(2, 'Card', 'Completed', '2026-01-10'),
+(3, 'Cash', 'Pending', '2026-02-15'),
+(4, 'UPI', 'Completed', '2026-02-20'),
+(5, 'Card', 'Pending', '2026-03-10'),
+(6, 'UPI', 'Completed', '2026-03-15');
+
+15)
+SHOW TABLES;
+
+SELECT * FROM Departments;
+SELECT * FROM Employees;
+SELECT * FROM Customers;
+SELECT * FROM Products;
+SELECT * FROM Orders;
+SELECT * FROM Payments;
+
+
+**DDL – Data Definition Language
+These commands create and modify database structures.
+Command	Purpose
+CREATE	Create database/table
+ALTER	Modify table structure
+DROP	Delete database/table
+TRUNCATE	Delete all table records
+RENAME	Rename table
+
+16)
+-- Add a new column
+ALTER TABLE Employees
+ADD email VARCHAR(100);
+
+-- Modify column datatype
+ALTER TABLE Employees
+MODIFY salary DECIMAL(12,2);
+
+-- Rename a column
+ALTER TABLE Employees
+RENAME COLUMN email TO emp_email;
+
+-- Rename table
+RENAME TABLE Employees TO Staff;
+
+-- Rename it back
+RENAME TABLE Staff TO Employees;
+
+-- Remove a column
+ALTER TABLE Employees
+DROP COLUMN emp_email;
+
+-- Create another table
+CREATE TABLE Test (
+    id INT,
+    name VARCHAR(50)
+);
+
+-- Delete table
+DROP TABLE Test;
+
+**DML – Data Manipulation Language
+17)
+INSERT INTO Employees
+(emp_name, age, gender, salary, city, dept_id, joining_date)
+VALUES
+('Suresh', 26, 'Male', 42000, 'Pune', 1, '2025-04-10');
+
+18)
+UPDATE Employees
+SET salary = 50000
+WHERE emp_id = 1;
+
+19)
+DELETE FROM Employees
+WHERE emp_id = 9;
+
+**DQL – Data Retrieval Commands
+This is one of the most important sections for Data Analyst interviews.
+
+20)
+-- 1. Display all records
+SELECT * FROM Employees;
+
+-- 2. Display selected columns
+SELECT emp_name, salary FROM Employees;
+
+-- 3. Unique cities
+SELECT DISTINCT city FROM Employees;
+
+-- 4. Employees with salary above 40000
+SELECT * FROM Employees
+WHERE salary > 40000;
+
+-- 5. Employees with salary below 40000
+SELECT * FROM Employees
+WHERE salary < 40000;
+
+-- 6. Salary between 30000 and 60000
+SELECT * FROM Employees
+WHERE salary BETWEEN 30000 AND 60000;
+
+-- 7. Employees from Pune
+SELECT * FROM Employees
+WHERE city = 'Pune';
+
+-- 8. Employees from Pune or Mumbai
+SELECT * FROM Employees
+WHERE city IN ('Pune', 'Mumbai');
+
+-- 9. Names starting with A
+SELECT * FROM Employees
+WHERE emp_name LIKE 'A%';
+
+-- 10. Names ending with a
+SELECT * FROM Employees
+WHERE emp_name LIKE '%a';
+
+-- 11. Names containing h
+SELECT * FROM Employees
+WHERE emp_name LIKE '%h%';
+
+-- 12. Sort salary ascending
+SELECT * FROM Employees
+ORDER BY salary ASC;
+
+-- 13. Sort salary descending
+SELECT * FROM Employees
+ORDER BY salary DESC;
+
+-- 14. Top 5 highest salaries
+SELECT * FROM Employees
+ORDER BY salary DESC
+LIMIT 5;
+
+-- 15. Skip first 2 records
+SELECT * FROM Employees
+LIMIT 2, 100;
+
+SQL Operators
+
+=	Equal
+| != or 
+
+| Not equal |
+| > | Greater than |
+| < | Less than |
+| >= | Greater than or equal |
+
+
+## 9. Aggregate Functions
+
+These are essential for data analysis.
+
+```sql
+-- Total employees
+SELECT COUNT(*) FROM Employees;
+
+-- Total salary
+SELECT SUM(salary) FROM Employees;
+
+-- Average salary
+SELECT AVG(salary) FROM Employees;
+
+-- Highest salary
+SELECT MAX(salary) FROM Employees;
+
+-- Lowest salary
+SELECT MIN(salary) FROM Employees;
+
+
+**GROUP BY and HAVING
+
+21)
+-- Department-wise employee count
+SELECT dept_id, COUNT(*)
+FROM Employees
+GROUP BY dept_id;
+
+-- City-wise average salary
+SELECT city, AVG(salary)
+FROM Employees
+GROUP BY city;
+
+-- Department-wise maximum salary
+SELECT dept_id, MAX(salary)
+FROM Employees
+GROUP BY dept_id;
+
+-- Departments having average salary above 40000
+SELECT dept_id, AVG(salary)
+FROM Employees
+GROUP BY dept_id
+HAVING AVG(salary) > 40000;
+
+- WHERE filters rows before grouping.
+- HAVING filters groups after grouping.
+
+**Joins – Very Important
+INNER JOIN
+
+22)
+SELECT Employees.emp_name,
+       Departments.dept_name
+FROM Employees
+INNER JOIN Departments
+ON Employees.dept_id = Departments.dept_id;
+
+23)LEFT JOIN
+SELECT Employees.emp_name,
+       Departments.dept_name
+FROM Employees
+LEFT JOIN Departments
+ON Employees.dept_id = Departments.dept_id;
+
+24)RIGHT JOIN
+SELECT Employees.emp_name,
+       Departments.dept_name
+FROM Employees
+RIGHT JOIN Departments
+ON Employees.dept_id = Departments.dept_id;
+
+25)CROSS JOIN
+SELECT Employees.emp_name,
+       Departments.dept_name
+FROM Employees
+CROSS JOIN Departments;
+
+26)SELF JOIN
+SELECT A.emp_name AS Employee1,
+       B.emp_name AS Employee2
+FROM Employees A
+JOIN Employees B
+ON A.dept_id = B.dept_id
+WHERE A.emp_id < B.emp_id;
+
+27)Multiple-table JOIN
+SELECT
+    Customers.customer_name,
+    Orders.order_id,
+    Orders.total_amount,
+    Payments.payment_method,
+    Payments.payment_status
+FROM Customers
+JOIN Orders
+ON Customers.customer_id = Orders.customer_id
+JOIN Payments
+ON Orders.order_id = Payments.order_id;
+
+**SQL String Functions
+Function	Example
+UPPER()	UPPER(emp_name)
+LOWER()	LOWER(emp_name)
+LENGTH()	LENGTH(emp_name)
+CHAR_LENGTH()	CHAR_LENGTH(emp_name)
+CONCAT()	CONCAT(emp_name, city)
+SUBSTRING()	SUBSTRING(emp_name,1,3)
+LEFT()	LEFT(emp_name,2)
+RIGHT()	RIGHT(emp_name,2)
+TRIM()	TRIM(emp_name)
+REPLACE()	REPLACE(city,'Pune','Mumbai')
+REVERSE()	REVERSE(emp_name)
+
+**Numeric Functions
+SELECT ROUND(45.678, 2);
+
+SELECT CEIL(45.2);
+
+SELECT FLOOR(45.9);
+
+SELECT ABS(-100);
+
+SELECT MOD(10, 3);
+
+SELECT POWER(2, 3);
+
+SELECT SQRT(64);
+
+SELECT SIGN(-25);
+
+SELECT TRUNCATE(45.678, 2);
+
+SELECT emp_name, ROUND(salary / 12, 2)
+FROM Employees;
+
+** Date and Time Function
+28)
+-- Current date
+SELECT CURDATE();
+
+-- Current time
+SELECT CURTIME();
+
+-- Current date and time
+SELECT NOW();
+
+-- Extract year
+SELECT YEAR(joining_date) FROM Employees;
+
+-- Extract month
+SELECT MONTH(joining_date) FROM Employees;
+
+-- Extract day
+SELECT DAY(joining_date) FROM Employees;
+
+-- Month name
+SELECT MONTHNAME(joining_date) FROM Employees;
+
+-- Day name
+SELECT DAYNAME(joining_date) FROM Employees;
+
+-- Add 1 year
+SELECT DATE_ADD(joining_date, INTERVAL 1 YEAR)
+FROM Employees;
+
+-- Subtract 1 month
+SELECT DATE_SUB(joining_date, INTERVAL 1 MONTH)
+FROM Employees;
+
+-- Difference in days
+SELECT DATEDIFF(CURDATE(), joining_date)
+FROM Employees;
+
+-- Format date
+SELECT DATE_FORMAT(joining_date, '%d-%m-%Y')
+FROM Employees;
+
+** Case Statement
+Used to create categories based on conditions.
+
+29)
+SELECT
+    emp_name,
+    salary,
+    CASE
+        WHEN salary >= 60000 THEN 'High Salary'
+        WHEN salary >= 40000 THEN 'Medium Salary'
+        ELSE 'Low Salary'
+    END AS Salary_Category
+FROM Employees;
+
+**Subqueries
+A query inside another query.
+
+Example 1: Employees earning more than average salary
+
+30)
+SELECT *
+FROM Employees
+WHERE salary > (
+    SELECT AVG(salary)
+    FROM Employees
+);
+
+Example 2: Highest salary
+31)
+SELECT *
+FROM Employees
+WHERE salary = (
+    SELECT MAX(salary)
+    FROM Employees
+);
+
+Example 3: Second-highest salary
+32)
+SELECT MAX(salary)
+FROM Employees
+WHERE salary < (
+    SELECT MAX(salary)
+    FROM Employees
+);
+
+Example 4: Employees working in IT
+33)
+SELECT *
+FROM Employees
+WHERE dept_id = (
+    SELECT dept_id
+    FROM Departments
+    WHERE dept_name = 'IT'
+);
+
+Example 5: Employees earning more than their department average
+34)
+SELECT *
+FROM Employees E
+WHERE salary > (
+    SELECT AVG(salary)
+    FROM Employees
+    WHERE dept_id = E.dept_id
+);
+
+**UNION and UNION ALL
+35)
+-- Combine two result sets and remove duplicates
+SELECT city FROM Employees
+UNION
+SELECT city FROM Customers;
+
+-- Combine two result sets and retain duplicates
+SELECT city FROM Employees
+UNION ALL
+SELECT city FROM Customers;
+
+Both queries must return the same number of compatible columns.
+
+**Common Table Expressions (CTE)
+CTEs make complex queries easier to understand.
+36)
+WITH HighSalary AS (
+    SELECT *
+    FROM Employees
+    WHERE salary > 40000
+)
+SELECT *
+FROM HighSalary;
+
+37)Multiple CTEs
+WITH EmployeeCount AS (
+    SELECT dept_id, COUNT(*) AS total_emp
+    FROM Employees
+    GROUP BY dept_id
+),
+AverageSalary AS (
+    SELECT dept_id, AVG(salary) AS avg_salary
+    FROM Employees
+    GROUP BY dept_id
+)
+SELECT
+    D.dept_name,
+    E.total_emp,
+    A.avg_salary
+FROM Departments D
+JOIN EmployeeCount E
+ON D.dept_id = E.dept_id
+JOIN AverageSalary A
+ON D.dept_id = A.dept_id;
+
+**Window Functions
+These are particularly important for Data Analyst and Data Science interviews.
+
+38)ROW_NUMBER
+SELECT
+    emp_name,
+    salary,
+    ROW_NUMBER() OVER (
+        ORDER BY salary DESC
+    ) AS row_num
+FROM Employees;
+
+39)RANK
+SELECT
+    emp_name,
+    salary,
+    RANK() OVER (
+        ORDER BY salary DESC
+    ) AS salary_rank
+FROM Employees;
+
+40)DENSE_RANK
+SELECT
+    emp_name,
+    salary,
+    DENSE_RANK() OVER (
+        ORDER BY salary DESC
+    ) AS dense_salary_rank
+FROM Employees;
+
+41)PARTITION BY
+SELECT
+    emp_name,
+    dept_id,
+    salary,
+    RANK() OVER (
+        PARTITION BY dept_id
+        ORDER BY salary DESC
+    ) AS dept_rank
+FROM Employees;
+
+42)LAG and LEAD
+SELECT
+    emp_name,
+    salary,
+    LAG(salary) OVER (ORDER BY emp_id) AS previous_salary,
+    LEAD(salary) OVER (ORDER BY emp_id) AS next_salary
+FROM Employees;
+
+
+**Constraints
+Constraint	Purpose
+PRIMARY KEY	Unique row identifier
+FOREIGN KEY	Relationship between tables
+UNIQUE	Prevent duplicate values
+NOT NULL	Prevent missing values
+CHECK	Validate conditions
+DEFAULT	Set default value
+AUTO_INCREMENT	Automatically generate numbers
+
+** Views
+A view is a saved SQL query that you can access like a table.
+
+43)CREATE VIEW EmployeeDetails AS
+SELECT
+    E.emp_name,
+    E.salary,
+    D.dept_name
+FROM Employees E
+JOIN Departments D
+ON E.dept_id = D.dept_id;
+
+44)Use the view:
+SELECT * FROM EmployeeDetails;
+
+45)Modify view:
+CREATE OR REPLACE VIEW EmployeeDetails AS
+SELECT emp_name, salary, city
+FROM Employees;
+
+46)Delete view:
+DROP VIEW EmployeeDetails;
+
+**Indexes
+Indexes can improve query performance.
+
+47)
+-- Create index
+CREATE INDEX idx_emp_name
+ON Employees(emp_name);
+
+-- Create multiple-column index
+CREATE INDEX idx_city_salary
+ON Employees(city, salary);
+
+-- Show indexes
+SHOW INDEX FROM Employees;
+
+-- Delete index
+DROP INDEX idx_emp_name
+ON Employees;
+
+48)You can also practise:
+EXPLAIN
+SELECT *
+FROM Employees
+WHERE emp_name = 'Rahul';
+
+
+**Transaction Commands
+Transactions help manage multiple database changes safely.
+
+49)
+START TRANSACTION;
+
+UPDATE Employees
+SET salary = salary + 5000
+WHERE emp_id = 1;
+
+COMMIT;
+
+50)To cancel changes
+START TRANSACTION;
+
+UPDATE Employees
+SET salary = 100000
+WHERE emp_id = 2;
+
+ROLLBACK;
+51)Using SAVEPOINT:
+START TRANSACTION;
+
+UPDATE Employees
+SET salary = salary + 1000
+WHERE emp_id = 1;
+
+SAVEPOINT S1;
+
+UPDATE Employees
+SET salary = salary + 2000
+WHERE emp_id = 2;
+
+ROLLBACK TO S1;
+
+COMMIT;
+
+**Stored Procedures
+52)
+DELIMITER //
+
+CREATE PROCEDURE GetAllEmployees()
+BEGIN
+    SELECT * FROM Employees;
+END //
+
+DELIMITER ;
+
+53)Execute:
+CALL GetAllEmployees();
+
+54)Procedure with parameter:
+DELIMITER //
+
+CREATE PROCEDURE GetEmployeeByID(IN empID INT)
+BEGIN
+    SELECT *
+    FROM Employees
+    WHERE emp_id = empID;
+END //
+
+DELIMITER ;
+
+55)Execute:
+CALL GetEmployeeByID(1);
+
+**Stored Functions
+56)DELIMITER //
+
+CREATE FUNCTION AnnualSalary(monthlySalary DECIMAL(10,2))
+RETURNS DECIMAL(12,2)
+DETERMINISTIC
+BEGIN
+    RETURN monthlySalary * 12;
+END //
+
+DELIMITER ;
+
+57)Execute:
+SELECT emp_name,
+       AnnualSalary(salary) AS annual_salary
+FROM Employees;
+
+**Triggers
+A trigger executes automatically when a specified table event occurs.
+58)
+CREATE TABLE EmployeeLog (
+    log_id INT PRIMARY KEY AUTO_INCREMENT,
+    message VARCHAR(200),
+    log_date DATETIME
+);
+
+59)Create a trigger:
+DELIMITER //
+
+CREATE TRIGGER AfterEmployeeInsert
+AFTER INSERT ON Employees
+FOR EACH ROW
+BEGIN
+    INSERT INTO EmployeeLog(message, log_date)
+    VALUES (
+        CONCAT('New employee added: ', NEW.emp_name),
+        NOW()
+    );
+END //
+
+DELIMITER ;
+
+60)Test it:
+INSERT INTO Employees
+(emp_name, age, gender, salary, city, dept_id, joining_date)
+VALUES
+('TestUser', 25, 'Male', 35000, 'Pune', 1, CURDATE());
+
+SELECT * FROM EmployeeLog;
+
+**DCL – Data Control Language
+Used to manage database permissions.
+
+61)
+-- Create a database user
+CREATE USER 'student'@'localhost'
+IDENTIFIED BY 'Student@123';
+
+-- Give permissions
+GRANT SELECT, INSERT, UPDATE
+ON CompanyDB.*
+TO 'student'@'localhost';
+
+-- Check permissions
+SHOW GRANTS FOR 'student'@'localhost';
+
+-- Remove permissions
+REVOKE INSERT
+ON CompanyDB.*
+FROM 'student'@'localhost';
+
+-- Delete user
+DROP USER 'student'@'localhost';
+
+**Other important MySQL commands
+These are useful for everyday database work.
+
+Command	Example
+SHOW DATABASES	SHOW DATABASES;
+USE	USE CompanyDB;
+SHOW TABLES	SHOW TABLES;
+DESCRIBE	DESC Employees;
+SHOW COLUMNS	SHOW COLUMNS FROM Employees;
+SHOW CREATE TABLE	SHOW CREATE TABLE Employees;
+EXPLAIN	EXPLAIN SELECT * FROM Employees;
+SHOW INDEX	SHOW INDEX FROM Employees;
+SELECT VERSION	SELECT VERSION();
+SHOW PROCESSLIST	SHOW PROCESSLIST;
+
+**More advanced concepts to practise
+62)-- Handle NULL values
+SELECT emp_name, IFNULL(city, 'Unknown')
+FROM Employees;
+
+-- COALESCE
+SELECT COALESCE(NULL, NULL, 'Pune');
+
+-- NULLIF
+SELECT NULLIF(10, 10);
+
+-- EXISTS
+SELECT *
+FROM Departments D
+WHERE EXISTS (
+    SELECT 1
+    FROM Employees E
+    WHERE E.dept_id = D.dept_id
+);
+
+-- NOT EXISTS
+SELECT *
+FROM Departments D
+WHERE NOT EXISTS (
+    SELECT 1
+    FROM Employees E
+    WHERE E.dept_id = D.dept_id
+);
+
+-- ANY
+SELECT *
+FROM Employees
+WHERE salary > ANY (
+    SELECT salary
+    FROM Employees
+    WHERE dept_id = 1
+);
+
+-- ALL
+SELECT *
+FROM Employees
+WHERE salary > ALL (
+    SELECT salary
+    FROM Employees
+    WHERE dept_id = 1
+);
+
+-- Temporary table
+CREATE TEMPORARY TABLE TempEmployees AS
+SELECT * FROM Employees;
+
+SELECT * FROM TempEmployees;
+
+-- Drop temporary table
+DROP TEMPORARY TABLE TempEmployees;
